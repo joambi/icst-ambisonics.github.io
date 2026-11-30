@@ -128,7 +128,7 @@ Am schnellsten geht es mit einem fertigen Preset des Saals. Sonst die Lautsprech
 
 In Version 4.0 kann der Decoder das ganze Layout aus einer CSV-Liste importieren. Das ist der schnellste Weg, Koordinaten der Saaltechnik oder eigene Messwerte zu übernehmen. Öffne **Speaker → Import/Export → CSV → Import**. **Export** schreibt das aktuelle Layout im selben Format, **Help** zeigt das geforderte Format. Dasselbe Untermenü bietet auch einen Export für die ICST Ambisonics Externals (Max).
 
-![Speaker settings: Speaker → Import/Export → CSV mit Import, Export und Help](csv-import-menu.png)
+![Speaker settings: Speaker → Import/Export → CSV mit Import, Export und Help](/decoder-einmessen-saal/csv-import-menu.png)
 
 Gefordertes Format, ein Lautsprecher pro Zeile (die Position in der Liste ist die Kanalnummer):
 
@@ -149,7 +149,7 @@ Beispiel aus dem Hilfefenster:
 10;-5;4;Subwoofer;ffff0000;-6
 ```
 
-![Hilfefenster mit dem geforderten CSV-Format und einem Beispiel](csv-format-help.png)
+![Hilfefenster mit dem geforderten CSV-Format und einem Beispiel](/decoder-einmessen-saal/csv-format-help.png)
 
 Aus den Messwerten oben: Azimut = θ (im Uhrzeigersinn von vorne), Distanz = d (Schrägdistanz vom Zentrum), Elevation = φ = arcsin(h / d). Nach dem Import Radar und Lautsprecherliste kontrollieren, den sequenziellen Test laufen lassen und das Preset speichern.
 
