@@ -151,6 +151,21 @@ Beispiel aus dem Hilfefenster:
 
 ![Hilfefenster mit dem geforderten CSV-Format und einem Beispiel](/decoder-einmessen-saal/csv-format-help.png)
 
+Beispiel für eine vom Export des Decoders geschriebene Datei: ein Oktagon mit paarweiser Kanalordnung (links/rechts-Paare von vorne nach hinten):
+
+```text
+337.5;0;1;1;ff00008b;0
+22.5;0;1;2;ff00008b;0
+292.497;0;1.00011;3;ff00008b;0
+67.5026;0;1.00011;4;ff00008b;0
+247.503;0;1.00011;5;ff00008b;0
+112.497;0;1.00011;6;ff00008b;0
+202.517;0;1.00012;7;ff00008b;0
+157.483;0;1.00012;8;ff00008b;0
+```
+
+Der Export schreibt alle sechs Felder: Azimut, Elevation, Distanz, Name (hier die Kanalnummer), Farbe (`ff00008b`) und Gain (0 dB). Kleine Abweichungen wie 292.497 stammen von der Umrechnung der Koordinaten. Die Distanz von 1 m steht für ein normiertes Layout: Die echte Raumgrösse danach mit *Scaling* eintragen. Du kannst die Datei als Ausgangspunkt herunterladen: [oktagon_pairwise.csv](/decoder-einmessen-saal/oktagon_pairwise.csv)
+
 Aus den Messwerten oben: Azimut = θ (im Uhrzeigersinn von vorne), Distanz = d (Schrägdistanz vom Zentrum), Elevation = φ = arcsin(h / d). Nach dem Import Radar und Lautsprecherliste kontrollieren, den sequenziellen Test laufen lassen und das Preset speichern.
 
 ---

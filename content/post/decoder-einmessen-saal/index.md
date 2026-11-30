@@ -151,6 +151,21 @@ Example from the help window:
 
 ![Help window with the required CSV format and an example](/decoder-einmessen-saal/csv-format-help.png)
 
+Example of a file written by the decoder's export: an octagon with pairwise channel order (left/right pairs from the front to the back):
+
+```text
+337.5;0;1;1;ff00008b;0
+22.5;0;1;2;ff00008b;0
+292.497;0;1.00011;3;ff00008b;0
+67.5026;0;1.00011;4;ff00008b;0
+247.503;0;1.00011;5;ff00008b;0
+112.497;0;1.00011;6;ff00008b;0
+202.517;0;1.00012;7;ff00008b;0
+157.483;0;1.00012;8;ff00008b;0
+```
+
+The export writes all six fields: azimuth, elevation, distance, name (here the channel number), colour (`ff00008b`) and gain (0 dB). Small deviations such as 292.497 come from the conversion of the coordinates. The distance of 1 m marks a normalised layout: enter your real room size with *Scaling* afterwards. You can download the file as a starting point: [oktagon_pairwise.csv](/decoder-einmessen-saal/oktagon_pairwise.csv)
+
 From the measurements above: azimuth = θ (clockwise from the front), distance = d (slant distance from the centre), elevation = φ = arcsin(h / d). After the import check the radar and the speaker list, run the sequential test and save the preset.
 
 ---
