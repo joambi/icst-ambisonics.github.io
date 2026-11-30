@@ -43,7 +43,7 @@ This page shows how to calibrate the ICST AmbiDecoder in a hall when you bring a
 **Clarify with the hall's technicians beforehand:**
 
 - Number of loudspeakers and the **patch**: output channel → loudspeaker (list or plan).
-- Loudspeaker coordinates or a CAD plan (this saves the measuring step).
+- Loudspeaker coordinates or a CAD plan (this saves the measuring step). A list with azimuth, elevation and distance can be imported directly as CSV.
 - Sample rate and clock master (MADI: 48 kHz for 64 channels).
 - Where the hall already corrects delay, EQ or level (amplifier DSP, matrix). **Compensate delay in one place only**, either in the decoder or in the hall DSP.
 - Subwoofers: agree on bass management and assignment.
@@ -119,10 +119,39 @@ The fastest route is a ready-made preset of the hall. Otherwise measure the loud
 ### Enter it in the decoder
 
 1. Open the speaker settings (gear icon). The question mark opens the help.
-2. Load a preset if one exists, otherwise define your own layout. Per loudspeaker: **channel index** (= output channel on the interface), **name** and coordinates. The decoder shows XYZ and AED side by side; a double-click on a field lets you type values directly.
+2. Load a preset if one exists (*Speaker → Load preset*), import a CSV list (see below) or define your own layout. Per loudspeaker: **channel index** (= output channel on the interface), **name** and coordinates. The decoder shows XYZ and AED side by side; a double-click on a field lets you type values directly.
 3. Set the **order** to 7 and the **weighting** to **Max-rE** as a starting point. Compare with **In-Phase** on the real array if the image is unstable. **Basic** is the neutral reference.
 4. **Scaling:** if the preset is normalised or comes from another room, click *Scaling*, enter the room dimensions X, Y, Z in metres and let the decoder recalculate coordinates and delays. Save the preset afterwards.
 5. Check the radar (horizontal and vertical): do arrangement and order match the hall? Compare left/right and front/back.
+
+### Import a layout from CSV
+
+In version 4.0 the decoder can import the whole layout from a CSV list. This is the fastest way to use coordinates from the hall's technicians or from your own measurements. Open **Speaker → Import/Export → CSV → Import**. **Export** writes the current layout in the same format, and **Help** shows the required format. The same submenu also offers an export for the ICST Ambisonics Externals (Max).
+
+![Speaker settings: Speaker → Import/Export → CSV with Import, Export and Help](csv-import-menu.png)
+
+Required format, one loudspeaker per line (the position in the list is the channel number):
+
+```text
+Azimuth[Degrees];Elevation[Degrees];Distance[m];{Name};{Color[ARGB Hex]};{Gain[dB]}
+```
+
+- Azimuth, elevation and distance are required. Everything in `{}` is optional.
+- Semicolons can be omitted after the last parameter you use.
+- Without a name, the channel number is used as the name.
+- The colour is an ARGB hex value, the gain is given in dB.
+
+Example from the help window:
+
+```text
+315;0;10
+45;0;9.5
+10;-5;4;Subwoofer;ffff0000;-6
+```
+
+![Help window with the required CSV format and an example](csv-format-help.png)
+
+From the measurements above: azimuth = θ (clockwise from the front), distance = d (slant distance from the centre), elevation = φ = arcsin(h / d). After the import check the radar and the speaker list, run the sequential test and save the preset.
 
 ---
 
@@ -135,7 +164,7 @@ The fastest route is a ready-made preset of the hall. Otherwise measure the loud
 
 1. Open the decoder's **audio test** (pink noise generator, individual speaker test, sequential speaker test).
 2. Start the **sequential test** and walk through the hall. For each loudspeaker check: does the signal come from the **right loudspeaker** (position) with the **right number**?
-3. Fix swapped channels: correct the assignment in the hall system (Dante subscription, MADI patch) or the channel index in the decoder. Use `Ctrl + Shift + M` (mute) and `Ctrl + Shift + S` (solo) to isolate single loudspeakers.
+3. Fix swapped channels: correct the assignment in the hall system (Dante subscription, MADI patch) or the channel index in the decoder. Use the **M** and **S** buttons in the speaker list or `Ctrl + Shift + M` (mute) and `Ctrl + Shift + S` (solo) to isolate single loudspeakers.
 4. Report defective, reversed-polarity or silent loudspeakers now, not during the listening test.
 
 ### Step 2 · Match levels
@@ -148,7 +177,7 @@ The fastest route is a ready-made preset of the hall. Otherwise measure the loud
 1. Place the SPL meter or measurement microphone at the **centre** at ear level, capsule pointing up.
 2. Send pink noise to **one** loudspeaker and read the level. Do not change the level of the decoder generator or the interface meanwhile.
 3. Agree on a target level with the sound engineer. A common approach is to lower the louder loudspeakers to the quietest one so that headroom remains.
-4. Correct differences preferably in the hall's amplifier or DSP. If your decoder version offers a per-speaker gain in the speaker settings, you can use it instead. Measure again until all loudspeakers match (agree on a tolerance, for example ±1 dB).
+4. Enter the difference as **Gain [dB]** of that loudspeaker in the speaker list (the gain can also be part of the CSV import). Alternatively correct it in the hall's amplifier or DSP, but not in both places. Measure again until all loudspeakers match (agree on a tolerance, for example ±1 dB).
 5. Set the overall loudness afterwards on the hall system, **not** in the decoder.
 
 ### Step 3 · Check timing
@@ -168,7 +197,7 @@ The fastest route is a ready-made preset of the hall. Otherwise measure the loud
 
 ## Save and get concert-ready
 
-1. **Save the preset** in the decoder, using a stable name such as `Room_Array_Order_Date`. Export the configuration as a TXT file (*Speaker → Export*) and keep screenshots of the speaker list and the radar.
+1. **Save the preset** in the decoder (*Speaker → Save preset*), using a stable name such as `Room_Array_Order_Date`. Export the configuration as CSV (*Speaker → Import/Export → CSV → Export*) and keep screenshots of the speaker list and the radar.
 2. **Save the REAPER project** and put a copy on a USB stick. Project, WAV and test file in one folder.
 3. **Prepare the Mac:** power adapter connected, sleep and screen saver off, "Do Not Disturb" on, Wi-Fi and Bluetooth off, other apps closed.
 4. **Short run-through** of the whole piece at the concert buffer size, listening for dropouts.
@@ -181,6 +210,7 @@ The fastest route is a ready-made preset of the hall. Otherwise measure the loud
 |---|---|
 | Only channels 1–32 audible | MADI at 88.2/96 kHz (only 32 channels per link), outputs in REAPER not enabled up to 64, or Dante subscriptions missing. |
 | Sources come from the wrong direction | Front or coordinates wrong, channel index swapped, or left/right mirrored. Check the radar and the coordinate convention (x right, y front, z up). |
+| CSV import gives wrong positions | The order must be azimuth;elevation;distance, separated by semicolons and with a decimal point. *Import/Export → CSV → Help* shows the format. |
 | Sound dull or blurry | File normalisation not SN3D, wrong channel order, or unsuitable weighting. Check file and decoder settings. |
 | Single loudspeakers jump or are missing | Channels swapped or loudspeaker silent. Repeat the sequential test. |
 | Clicks, dropouts | Increase the buffer size, align clock and sample rate, check power adapter and energy saving, increase Dante latency. |
