@@ -43,7 +43,7 @@ Diese Seite zeigt, wie du den ICST AmbiDecoder im Saal einmisst, wenn du ein Mac
 **Vorab mit der Saaltechnik klären:**
 
 - Anzahl der Lautsprecher und die **Belegung**: Ausgangskanal → Lautsprecher (Liste oder Plan).
-- Koordinaten oder CAD-Plan der Lautsprecher (das spart das Ausmessen).
+- Koordinaten oder CAD-Plan der Lautsprecher (das spart das Ausmessen). Eine Liste mit Azimut, Elevation und Distanz lässt sich direkt als CSV importieren.
 - Sample Rate und Clock-Master (MADI: 48 kHz für 64 Kanäle).
 - Wo im Saal bereits Laufzeit, EQ oder Pegel korrigiert wird (Verstärker-DSP, Matrix). **Laufzeit nur an einer Stelle kompensieren**, entweder im Decoder oder im Saal-DSP.
 - Subwoofer: Bassmanagement und Zuordnung abstimmen.
@@ -119,10 +119,39 @@ Am schnellsten geht es mit einem fertigen Preset des Saals. Sonst die Lautsprech
 ### Im Decoder eintragen
 
 1. Lautsprechereinstellungen öffnen (Zahnrad-Symbol). Das Fragezeichen öffnet die Hilfe.
-2. Preset laden, falls vorhanden, sonst ein eigenes Layout definieren. Pro Lautsprecher: **Kanalindex** (= Ausgangskanal am Interface), **Name** und Koordinaten. Der Decoder zeigt XYZ und AED nebeneinander; per Doppelklick auf ein Feld gibst du Werte direkt ein.
+2. Preset laden, falls vorhanden (*Speaker → Load preset*), eine CSV-Liste importieren (siehe unten) oder ein eigenes Layout definieren. Pro Lautsprecher: **Kanalindex** (= Ausgangskanal am Interface), **Name** und Koordinaten. Der Decoder zeigt XYZ und AED nebeneinander; per Doppelklick auf ein Feld gibst du Werte direkt ein.
 3. **Ordnung** auf 7 und **Gewichtung** zunächst auf **Max-rE** stellen. Bei instabilem Bild an der echten Anlage mit **In-Phase** vergleichen. **Basic** ist die neutrale Referenz.
 4. **Scaling:** Ist das Preset normiert oder stammt aus einem anderen Raum, *Scaling* anklicken, die Raummasse X, Y, Z in Metern eingeben und Koordinaten und Delays neu berechnen lassen. Danach das Preset speichern.
 5. Im Radar (horizontal und vertikal) kontrollieren: Stimmen Anordnung und Reihenfolge mit dem Saal überein? Links/rechts und vorne/hinten vergleichen.
+
+### Layout aus CSV importieren
+
+In Version 4.0 kann der Decoder das ganze Layout aus einer CSV-Liste importieren. Das ist der schnellste Weg, Koordinaten der Saaltechnik oder eigene Messwerte zu übernehmen. Öffne **Speaker → Import/Export → CSV → Import**. **Export** schreibt das aktuelle Layout im selben Format, **Help** zeigt das geforderte Format. Dasselbe Untermenü bietet auch einen Export für die ICST Ambisonics Externals (Max).
+
+![Speaker settings: Speaker → Import/Export → CSV mit Import, Export und Help](csv-import-menu.png)
+
+Gefordertes Format, ein Lautsprecher pro Zeile (die Position in der Liste ist die Kanalnummer):
+
+```text
+Azimuth[Degrees];Elevation[Degrees];Distance[m];{Name};{Color[ARGB Hex]};{Gain[dB]}
+```
+
+- Azimut, Elevation und Distanz sind Pflicht. Alles in `{}` ist optional.
+- Nach dem letzten verwendeten Parameter können die Semikolons weggelassen werden.
+- Ohne Namen wird die Kanalnummer als Name verwendet.
+- Die Farbe ist ein ARGB-Hexwert, der Gain wird in dB angegeben.
+
+Beispiel aus dem Hilfefenster:
+
+```text
+315;0;10
+45;0;9.5
+10;-5;4;Subwoofer;ffff0000;-6
+```
+
+![Hilfefenster mit dem geforderten CSV-Format und einem Beispiel](csv-format-help.png)
+
+Aus den Messwerten oben: Azimut = θ (im Uhrzeigersinn von vorne), Distanz = d (Schrägdistanz vom Zentrum), Elevation = φ = arcsin(h / d). Nach dem Import Radar und Lautsprecherliste kontrollieren, den sequenziellen Test laufen lassen und das Preset speichern.
 
 ---
 
@@ -135,7 +164,7 @@ Am schnellsten geht es mit einem fertigen Preset des Saals. Sonst die Lautsprech
 
 1. Den **Audio-Test** des Decoders öffnen (Rosa-Rauschen-Generator, Einzeltest pro Lautsprecher, sequenzieller Lautsprechertest).
 2. **Sequenziellen Test** starten und im Saal mitgehen. Pro Lautsprecher prüfen: Kommt das Signal aus dem **richtigen Lautsprecher** (Position) und mit der **richtigen Nummer**?
-3. Vertauschte Kanäle beheben: Zuordnung in der Saaltechnik (Dante-Abo, MADI-Patch) oder den Kanalindex im Decoder korrigieren. Mit `Ctrl + Shift + M` (Mute) und `Ctrl + Shift + S` (Solo) einzelne Lautsprecher isolieren.
+3. Vertauschte Kanäle beheben: Zuordnung in der Saaltechnik (Dante-Abo, MADI-Patch) oder den Kanalindex im Decoder korrigieren. Mit den Tasten **M** und **S** in der Lautsprecherliste oder mit `Ctrl + Shift + M` (Mute) und `Ctrl + Shift + S` (Solo) einzelne Lautsprecher isolieren.
 4. Defekte, verpolte oder stumme Lautsprecher jetzt melden, nicht erst beim Hörtest.
 
 ### Schritt 2 · Pegel angleichen
@@ -148,7 +177,7 @@ Am schnellsten geht es mit einem fertigen Preset des Saals. Sonst die Lautsprech
 1. SPL-Messgerät oder Messmikrofon im **Zentrum** auf Ohrhöhe aufstellen, Kapsel nach oben.
 2. Rosa Rauschen auf **einen** Lautsprecher schicken und den Pegel ablesen. Den Pegel am Decoder-Generator und am Interface dabei nicht verändern.
 3. Zielpegel mit der Tonmeisterin oder dem Tonmeister festlegen. Üblich ist, die lauteren Lautsprecher auf den leisesten abzusenken, damit Reserve bleibt.
-4. Unterschiede bevorzugt im Verstärker oder DSP des Saals korrigieren. Bietet deine Decoder-Version in den Lautsprechereinstellungen einen Gain pro Lautsprecher, kannst du ihn stattdessen nutzen. Wieder messen, bis alle Lautsprecher übereinstimmen (Toleranz abstimmen, zum Beispiel ±1 dB).
+4. Die Differenz als **Gain [dB]** des Lautsprechers in der Lautsprecherliste eintragen (der Gain kann auch Teil des CSV-Imports sein). Alternativ im Verstärker oder DSP des Saals korrigieren, aber nicht an beiden Stellen. Wieder messen, bis alle Lautsprecher übereinstimmen (Toleranz abstimmen, zum Beispiel ±1 dB).
 5. Die Gesamtlautstärke danach an der Saal-Anlage einstellen, **nicht** im Decoder.
 
 ### Schritt 3 · Laufzeit prüfen
@@ -168,7 +197,7 @@ Am schnellsten geht es mit einem fertigen Preset des Saals. Sonst die Lautsprech
 
 ## Sichern und konzertbereit machen
 
-1. **Preset speichern** im Decoder, mit einem stabilen Namen wie `Room_Array_Order_Date`. Die Konfiguration als TXT-Datei exportieren (*Speaker → Export*) und Screenshots der Lautsprecherliste und des Radars ablegen.
+1. **Preset speichern** im Decoder (*Speaker → Save preset*), mit einem stabilen Namen wie `Room_Array_Order_Date`. Die Konfiguration als CSV exportieren (*Speaker → Import/Export → CSV → Export*) und Screenshots der Lautsprecherliste und des Radars ablegen.
 2. **REAPER-Projekt speichern** und eine Kopie auf einen USB-Stick legen. Projekt, WAV und Testdatei in einem Ordner.
 3. **Mac vorbereiten:** Netzteil an, Ruhezustand und Bildschirmschoner aus, „Nicht stören“ an, WLAN und Bluetooth aus, andere Programme schliessen.
 4. **Kurzer Durchlauf** des ganzen Stücks bei Konzertpuffer, auf Aussetzer achten.
@@ -181,6 +210,7 @@ Am schnellsten geht es mit einem fertigen Preset des Saals. Sonst die Lautsprech
 |---|---|
 | Nur Kanäle 1–32 hörbar | MADI bei 88,2/96 kHz (nur 32 Kanäle pro Strecke), Ausgänge in REAPER nicht bis 64 aktiviert oder Dante-Abos fehlen. |
 | Quellen kommen aus falscher Richtung | Front oder Koordinaten falsch, Kanalindex vertauscht oder Links/Rechts gespiegelt. Radar und Koordinatenkonvention prüfen (x rechts, y vorne, z oben). |
+| CSV-Import ergibt falsche Positionen | Reihenfolge muss Azimut;Elevation;Distanz sein, mit Semikolon getrennt und Dezimalpunkt. *Import/Export → CSV → Help* zeigt das Format. |
 | Klang dumpf oder unscharf | Normalisierung der Datei nicht SN3D, falsche Kanalordnung oder ungeeignete Gewichtung. Datei und Decoder-Einstellungen prüfen. |
 | Einzelne Lautsprecher springen oder fehlen | Kanäle vertauscht oder Lautsprecher stumm. Sequenziellen Test wiederholen. |
 | Knackser, Aussetzer | Puffer erhöhen, Clock und Sample Rate abgleichen, Netzteil und Energiesparmodus prüfen, Dante-Latenz erhöhen. |
