@@ -128,7 +128,7 @@ The fastest route is a ready-made preset of the hall. Otherwise measure the loud
 
 In version 4.0 the decoder can import the whole layout from a CSV list. This is the fastest way to use coordinates from the hall's technicians or from your own measurements. Open **Speaker → Import/Export → CSV → Import**. **Export** writes the current layout in the same format, and **Help** shows the required format. The same submenu also offers an export for the ICST Ambisonics Externals (Max).
 
-![Speaker settings: Speaker → Import/Export → CSV with Import, Export and Help](csv-import-menu.png)
+![Speaker settings: Speaker → Import/Export → CSV with Import, Export and Help](/decoder-einmessen-saal/csv-import-menu.png)
 
 Required format, one loudspeaker per line (the position in the list is the channel number):
 
@@ -149,7 +149,7 @@ Example from the help window:
 10;-5;4;Subwoofer;ffff0000;-6
 ```
 
-![Help window with the required CSV format and an example](csv-format-help.png)
+![Help window with the required CSV format and an example](/decoder-einmessen-saal/csv-format-help.png)
 
 From the measurements above: azimuth = θ (clockwise from the front), distance = d (slant distance from the centre), elevation = φ = arcsin(h / d). After the import check the radar and the speaker list, run the sequential test and save the preset.
 
