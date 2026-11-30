@@ -112,6 +112,7 @@ Diese Reihenfolge ist wichtig: zuerst die Geometrie verlässlich machen, dann di
 > - **Geometrie:** [XYZ und AED – Zwei Koordinatensysteme, ein Lautsprecher](/post/xyz-vs-aed-koordinatensysteme/)
 > - **Laufzeit:** [Skalierung und Laufzeitkompensation](/post/decoder-skalierung-laufzeitkompensation/)
 > - **Abstimmung:** [Der Filter-Tab – Praxisbeispiele und Anwendungsfälle](/post/decoder-filter-praxisbeispiele/)
+> - **Im Saal:** [ICST AmbiDecoder im Saal einmessen – Schritt für Schritt](/post/decoder-einmessen-saal/)
 
 ## Grundaufbau
 
@@ -202,6 +203,7 @@ Verwandte Seiten:
 Diese Artikel vertiefen die Konzepte dieser Seite mit praktischen Beispielen und theoretischem Hintergrund:
 
 - [Warum der Decoder klingt wie er klingt – Methodischer Kontext](/post/decoder-methodological-context/)
+- [ICST AmbiDecoder im Saal einmessen – Schritt für Schritt](/post/decoder-einmessen-saal/)
 - [Wie es funktioniert](/de/icst-ambisonics-plugins/03_how_it_works/)
 - [ICST MultiDecoder](/de/icst-ambisonics-plugins/09_icst_multidecoder/)
 - [Best Practices](/de/icst-ambisonics-plugins/17_best_practices/)
