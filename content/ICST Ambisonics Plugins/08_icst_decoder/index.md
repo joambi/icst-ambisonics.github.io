@@ -112,6 +112,7 @@ That order matters. First make geometry reliable, then stabilise timing, then re
 > - **Geometry:** [XYZ and AED – Comparing coordinate systems](/post/xyz-vs-aed-koordinatensysteme/)
 > - **Timing:** [Scaling and delay compensation](/post/decoder-skalierung-laufzeitkompensation/)
 > - **Voicing:** [The Filter tab – Practical examples and use cases](/post/decoder-filter-praxisbeispiele/)
+> - **In the hall:** [Calibrating the ICST AmbiDecoder in a hall – step by step](/post/decoder-einmessen-saal/)
 
 ## Basic setup
 
@@ -204,6 +205,7 @@ Related pages:
 These articles extend the concepts on this page with practical examples and theoretical background:
 
 - [Why the decoder sounds the way it does – Methodological context](/post/decoder-methodological-context/)
+- [Calibrating the ICST AmbiDecoder in a hall – step by step](/post/decoder-einmessen-saal/)
 - [How it Works](/icst-ambisonics-plugins/03_how_it_works/)
 - [ICST MultiDecoder](/icst-ambisonics-plugins/09_icst_multidecoder/)
 - [Best Practices](/icst-ambisonics-plugins/17_best_practices/)
